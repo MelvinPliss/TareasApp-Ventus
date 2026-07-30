@@ -1,0 +1,140 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
+  <!-- Mensaje de error general -->
+  <div *ngIf="errorMessage" class="rounded-md bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Título -->
+  <div>
+    <label for="Titulo" class="block text-sm font-medium text-gray-700 mb-1">Título *</label>
+    <input
+      id="Titulo"
+      type="text"
+      formControlName="Titulo"
+      placeholder="Ej. Preparar reporte mensual"
+      class="w-full rounded-md bg-neutral-secondary-medium border border-default-medium text-heading text-sm block px-3 py-2.5 shadow-xs placeholder:text-body focus:ring-indigo-500 focus:border-indigo-500"
+      [ngClass]="isInvalid('Titulo') ? 'border-red-400' : 'border-gray-300'"
+    />
+    <p *ngIf="isInvalid('Titulo')" class="mt-1 text-xs text-red-600">{{ errorFor('Titulo') }}</p>
+  </div>
+
+  <!-- Prioridad -->
+  <div>
+    <label for="prioridad" class="block text-sm font-medium text-gray-700 mb-1">Prioridad *</label>
+    <select
+      id="prioridad"
+      formControlName="Prioridad"
+      class="w-full rounded-md bg-neutral-secondary-medium border border-default-medium text-heading text-sm block px-3 py-2.5 shadow-xs placeholder:text-body focus:ring-indigo-500 focus:border-indigo-500"
+      [ngClass]="isInvalid('Prioridad') ? 'border-red-400' : 'border-gray-300'"
+    >
+      <option value="" disabled>Selecciona una prioridad</option>
+      <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+    </select>
+    <p *ngIf="isInvalid('Prioridad')" class="mt-1 text-xs text-red-600">{{ errorFor('Prioridad') }}</p>
+  </div>
+
+  <div>
+    <label for="Descripcion" class="block text-sm font-medium text-gray-700 mb-1">Descripcion *</label>
+    <input
+      id="Descripcion"
+      type="text"
+      formControlName="Descripcion"
+      placeholder="Ej. El reporte debe incluir informacion del mes"
+      class="w-full rounded-md bg-neutral-secondary-medium border border-default-medium text-heading text-sm block px-3 py-2.5 shadow-xs placeholder:text-body focus:ring-indigo-500 focus:border-indigo-500"
+      [ngClass]="isInvalid('Descripcion') ? 'border-red-400' : 'border-gray-300'"
+    />
+    <p *ngIf="isInvalid('Descripcion')" class="mt-1 text-xs text-red-600">{{ errorFor('Descripcion') }}</p>
+  </div>
+
+  <!-- Responsable -->
+  <div>
+    <label for="UsuarioId" class="block text-sm font-medium text-gray-700 mb-1">Responsable *</label>
+    <select
+      id="UsuarioId"
+      formControlName="UsuarioId"
+      class="w-full rounded-md bg-neutral-secondary-medium border border-default-medium text-heading text-sm block px-3 py-2.5 shadow-xs placeholder:text-body focus:ring-indigo-500 focus:border-indigo-500"
+      [ngClass]="isInvalid('UsuarioId') ? 'border-red-400' : 'border-gray-300'"
+    >
+      <option value="" disabled>Selecciona un responsable</option>
+      <option *ngFor="let p of usuarios" [value]="p.UsuarioId">{{ p.Nombre }}</option>
+    </select>
+    <p *ngIf="isInvalid('UsuarioId')" class="mt-1 text-xs text-red-600">{{ errorFor('UsuarioId') }}</p>
+  </div>
+
+  <!-- Estatus -->
+  <div>
+    <label for="Estatus" class="block text-sm font-medium text-gray-700 mb-1">Estatus *</label>
+    <select
+      id="Estatus"
+      formControlName="Estatus"
+      class="w-full rounded-md bg-neutral-secondary-medium border border-default-medium text-heading text-sm block px-3 py-2.5 shadow-xs placeholder:text-body focus:ring-indigo-500 focus:border-indigo-500"
+      [ngClass]="isInvalid('Estatus') ? 'border-red-400' : 'border-gray-300'"
+    >
+      <option value="" disabled>Selecciona un estatus</option>
+      <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+    </select>
+    <p *ngIf="isInvalid('Estatus')" class="mt-1 text-xs text-red-600">{{ errorFor('Estatus') }}</p>
+  </div>
+
+  <div>
+    <label for="FechaInicio" class="block text-sm font-medium text-gray-700 mb-1">Fecha Inicio *</label>
+    <input
+      id="FechaInicio"
+      type="date"
+      formControlName="FechaInicio"
+      class="w-full rounded-md bg-neutral-secondary-medium border border-default-medium text-heading text-sm block px-3 py-2.5 shadow-xs placeholder:text-body focus:ring-indigo-500 focus:border-indigo-500"
+      [ngClass]="isInvalid('FechaInicio') ? 'border-red-400' : 'border-gray-300'" lang="es-MX"
+    />
+    <p *ngIf="isInvalid('FechaInicio')" class="mt-1 text-xs text-red-600">{{ errorFor('FechaInicio') }}</p>
+  </div>
+  
+  <div>
+    <label for="FechaFinalizacion" class="block text-sm font-medium text-gray-700 mb-1">Fecha de Finalizacion *</label>
+    <input
+      id="FechaFinalizacion"
+      type="date"
+      formControlName="FechaFinalizacion"
+      class="w-full rounded-md bg-neutral-secondary-medium border border-default-medium text-heading text-sm block px-3 py-2.5 shadow-xs placeholder:text-body focus:ring-indigo-500 focus:border-indigo-500"
+      [ngClass]="isInvalid('FechaFinalizacion') ? 'border-red-400' : 'border-gray-300'" lang="es-MX"
+    />
+    <p *ngIf="isInvalid('FechaFinalizacion')" class="mt-1 text-xs text-red-600">{{ errorFor('FechaFinalizacion') }}</p>
+    <div *ngIf="form.hasError('fechaInvalida')" class="text-red-600 text-xs">
+      {{ form.errors?.['fechaInvalida'] }}
+    </div>    
+  </div>
+
+  <!-- Fecha Límite -->
+  <div>
+    <label for="FechaLimite" class="block text-sm font-medium text-gray-700 mb-1">Fecha Límite *</label>
+    <input
+      id="FechaLimite"
+      type="date"
+      formControlName="FechaLimite"
+      class="w-full rounded-md bg-neutral-secondary-medium border border-default-medium text-heading text-sm block px-3 py-2.5 shadow-xs placeholder:text-body focus:ring-indigo-500 focus:border-indigo-500"
+      [ngClass]="isInvalid('FechaLimite') ? 'border-red-400' : 'border-gray-300'" lang="es-MX"
+    />
+    <p *ngIf="isInvalid('FechaLimite')" class="mt-1 text-xs text-red-600">{{ errorFor('FechaLimite') }}</p>
+    <div *ngIf="form.hasError('fechaLimiteInvalida')" class="text-red-600 text-xs">
+      {{ form.errors?.['fechaLimiteInvalida'] }}
+    </div>
+  </div>
+
+  <!-- Acciones -->
+  <div class="flex justify-end gap-3 pt-2">
+    <button
+      type="button"
+      (click)="onCancel()"
+      [disabled]="saving"
+      class="px-4 py-2 text-sm font-medium rounded-md border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+    >
+      Cancelar
+    </button>
+    <button
+      type="submit"
+      [disabled]="form.invalid || saving"
+      class="px-4 py-2 text-sm font-medium rounded-md bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      {{ saving ? 'Guardando...' : 'Guardar' }}
+    </button>
+  </div>
+</form>

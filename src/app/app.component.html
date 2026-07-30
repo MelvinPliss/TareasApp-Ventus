@@ -1,0 +1,32 @@
+<div class="min-h-screen bg-gray-50">
+  <nav class="bg-white border-b border-gray-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center gap-2">
+          <span class="text-indigo-600 text-xl font-bold">📋 Gestor de Tareas</span>
+        </div>
+        <div class="flex gap-2">
+          <a
+            routerLink="/tasks"
+            routerLinkActive="bg-indigo-600 text-white"
+            [routerLinkActiveOptions]="{ exact: false }"
+            class="px-4 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+          >
+            Tareas
+          </a>
+          <a
+            routerLink="/reports"
+            routerLinkActive="bg-indigo-600 text-white"
+            class="px-4 py-2 rounded-md text-sm font-medium text-gray-600 hover:bg-indigo-50 hover:text-indigo-600 transition-colors"
+          >
+            Reportes
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <router-outlet></router-outlet>
+  </main>
+</div>
